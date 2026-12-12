@@ -1,0 +1,132 @@
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage[svgnames]{xcolor}
+\usepackage{fontspec}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\usepackage{needspace}
+\usepackage{scrlayer-scrpage}
+\usepackage{imakeidx}
+\makeindex[intoc]
+\uppertitleback{@TITLE@\\@SUBTITLE@\\First edition, 2026}
+\lowertitleback{Copyright © 2026 Weibo Zhou\\Written for Python 3.12 or newer\\Course files: https://github.com/weiboz0/py4kids (folder @FOLDER@/)}
+% Font fallback (design 010 D4): a glyph the primary fonts lack (⊕ ⊙ ⌊ ⌋, sub/superscripts, box
+% drawing, ✓ ✗ ...) comes from DejaVu Sans / DejaVu Sans Mono, everywhere the fonts are used (prose,
+% code, headings, running heads, TOC, index). Glyphs the primary fonts have are unchanged.
+% Quarto sets the main and mono fonts before this header; they are set again here, with the same
+% default features, so that the fallback is attached. The last fallback= in a shape's features wins.
+\directlua{
+  luaotfload.add_fallback("pubfallback", {"DejaVu Sans:mode=node;", "DejaVu Sans Mono:mode=node;"})
+  luaotfload.add_fallback("pubfallbackbold", {"DejaVu Sans/B:mode=node;", "DejaVu Sans Mono/B:mode=node;"})
+  luaotfload.add_fallback("pubfallbackmono", {"DejaVu Sans Mono:mode=node;", "DejaVu Sans:mode=node;"})
+  luaotfload.add_fallback("pubfallbackmonobold", {"DejaVu Sans Mono/B:mode=node;", "DejaVu Sans/B:mode=node;"})
+}
+\setmainfont{Atkinson Hyperlegible}[RawFeature={fallback=pubfallback},
+  BoldFeatures={RawFeature={fallback=pubfallbackbold}},BoldItalicFeatures={RawFeature={fallback=pubfallbackbold}}]
+\setmonofont{Fira Mono}[RawFeature={fallback=pubfallbackmono},
+  BoldFeatures={RawFeature={fallback=pubfallbackmonobold}},BoldItalicFeatures={RawFeature={fallback=pubfallbackmonobold}}]
+% Arrows, Greek, U+25B8 and U+2610 stay wrapped in \fallbackfont by panels.lua: this family is scaled
+% to the main font's x-height (Scale=MatchLowercase), a plain fallback glyph is not, so dropping the
+% wrapping would change Python, Concept by Concept's pages.
+\newfontfamily\fallbackfont{DejaVu Sans}
+\setsansfont{Atkinson Hyperlegible}[RawFeature={fallback=pubfallback},
+  BoldFeatures={RawFeature={fallback=pubfallbackbold}},BoldItalicFeatures={RawFeature={fallback=pubfallbackbold}}]
+\setkomafont{disposition}{\normalfont\sffamily\bfseries}
+\AtBeginDocument{\hypersetup{bookmarksdepth=2}}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,breaksymbolleft=\tiny\ensuremath{\hookrightarrow},commandchars=\\\{\},fontsize=\small}
+% Quarto's snugshade protrudes beyond the text block. The code box supplies the frame.
+\AtBeginDocument{\RenewDocumentEnvironment{Shaded}{}{}{}}
+\newcommand{\pubchapterlabel}[1]{\gdef\thepubchapterlabel{#1}}
+\pubchapterlabel{}
+% A judge item's division tag (`[Division: X]{.division}`, wrapped by panels.lua): a small grey
+% small-caps line under the item title. The main font has no small caps, so it sets letter-spaced
+% small capitals.
+\newcommand{\pubdivision}[1]{{\footnotesize\color{black!60}\addfontfeature{LetterSpace=6}\MakeUppercase{#1}}}
+% Quarto's automatic mainmatter starts before index.qmd. Keep the front chapters
+% in roman pages, then let the explicit call at the end of front matter start Unit 1.
+\newif\ifpubmainstarted
+\let\puboriginalmainmatter\mainmatter
+% With open=any (print edition, Answer Key) Unit 1 starts on the next page, not the next odd page.
+\makeatletter
+\renewcommand{\mainmatter}{\ifpubmainstarted
+    \if@openright\puboriginalmainmatter\else\clearpage\@mainmattertrue\pagenumbering{arabic}\fi
+  \else\global\pubmainstartedtrue\fi}
+% A chapter's last short box (\pubfinalbox{content lines}, from panels.lua) must not sit alone on
+% an otherwise empty page. When it would not fit, the page grows by less than four lines to take it;
+% the box is then unbreakable and its own \needspace/\Needspace stand aside, because the growth
+% already decided the page. (Estimate: content lines plus three for padding and skips.)
+\newif\ifpubfinalbox
+\newcommand{\pubfinalbox}[1]{\par\begingroup
+  \dimen@=\numexpr#1+3\relax\baselineskip
+  \ifdim\pagegoal<.5\maxdimen
+    \dimen@ii\pagegoal\advance\dimen@ii-\pagetotal\advance\dimen@ii\pageshrink
+    \advance\dimen@-\dimen@ii
+    \ifdim\dimen@<4\baselineskip
+      \global\pubfinalboxtrue
+      \ifdim\dimen@>\z@\enlargethispage{\dimen@}\fi
+    \fi
+  \fi\endgroup}
+\let\puboriginalneedspace\needspace
+\let\puboriginalNeedspace\Needspace
+\renewcommand{\needspace}[1]{\ifpubfinalbox\global\pubfinalboxfalse\else\puboriginalneedspace{#1}\fi}
+\renewcommand{\Needspace}[1]{\ifpubfinalbox\else\puboriginalNeedspace{#1}\fi}
+\makeatother
+\renewcommand*{\chapterlinesformat}[3]{%
+  \ifx\thepubchapterlabel\empty\else
+    {\normalfont\small\bfseries\color{SteelBlue}\thepubchapterlabel\par\vspace{.45em}}%
+  \fi
+  #3}
+\tcbset{pubbase/.style={enhanced,breakable,lines before break=4,code={\ifpubfinalbox\tcbset{unbreakable}\fi},width=\linewidth,boxrule=.45pt,arc=1pt,
+  left=7pt,right=7pt,top=6pt,bottom=6pt,before skip=8pt,after skip=8pt,
+  before={\par\needspace{4\baselineskip}}}}
+\newtcolorbox{pubcode}{pubbase,colback=black!2,colframe=black!22}
+\newtcolorbox{pubcodeoutput}{pubbase,colback=black!2,colbacklower=blue!3,
+  colframe=black!22,segmentation style={draw=black!22,line width=.45pt},
+  before={\par\needspace{9\baselineskip}}}
+\newtcolorbox{puboutput}{pubbase,colback=blue!3,colframe=black!22,before skip=0pt,
+  before upper={\textbf{\scriptsize\color{SteelBlue}Output}\par\vspace{-0.5\baselineskip}}}
+\newtcolorbox{pubfigure}{pubbase,colback=black!1,colframe=black!15,
+  before upper={\centering}}
+\newtcolorbox{pubopener}{pubbase,colback=blue!4,colframe=blue!25}
+\newtcolorbox{pubnotice}{pubbase,colback=yellow!5,colframe=yellow!20,
+  borderline west={1.4pt}{0pt}{Goldenrod},before upper={\textbf{\scriptsize\color{Goldenrod}Notice}\enspace}}
+\newtcolorbox{pubtryit}{pubbase,colback=green!3,colframe=green!22,
+  before upper={\textbf{\scriptsize\color{DarkGreen}Try it yourself}\par\smallskip}}
+% An in-class Try-it (design 015 D4): a heavier frame and a thick left rule, so it reads as a box to do,
+% not a demo to read, in colour and in greyscale print. Its first line is its bold "Try it: <title>"; its
+% starter sits in an ordinary code frame inside it. The solution box sits inside it in the Teacher's
+% Edition only.
+\newtcolorbox{pubtryitbox}{pubbase,colback=Teal!4,colframe=Teal!70!black,boxrule=.9pt,
+  borderline west={3pt}{0pt}{Teal!80!black},left=10pt}
+\newtcolorbox{pubtryitsolution}{pubbase,colback=white,colframe=Teal!35,
+  before upper={\textbf{\scriptsize\color{Teal!80!black}Solution (Teacher's Edition)}\par\smallskip}}
+\newtcolorbox{puberrordemo}{pubbase,colback=red!3,colframe=red!20,
+  before upper={\textbf{\scriptsize\color{FireBrick}Read the error}\par\smallskip}}
+\newtcolorbox{pubhangdemo}{pubbase,colback=orange!5,colframe=orange!25,
+  before upper={\textbf{\scriptsize\color{DarkOrange}Watch out: this never stops}\par\smallskip}}
+\newtcolorbox{pubprogram}{pubbase,colback=blue!2,colframe=blue!20,
+  before upper={\textbf{\scriptsize\color{SteelBlue}Program}\par\smallskip}}
+\newtcolorbox{pubstarter}{pubbase,colback=black!2,colframe=black!22,
+  before upper={\textbf{\scriptsize\color{black!65}Starter}\par\smallskip}}
+\newtcolorbox{pubdatafile}{pubbase,colback=black!2,colframe=black!25,
+  before upper={\textbf{\scriptsize Data file}\par\smallskip}}
+\newtcolorbox{pubteacher}{pubbase,colback=blue!3,colframe=blue!14,
+  borderline west={1.5pt}{0pt}{SteelBlue},
+  before upper={\textbf{\scriptsize\color{SteelBlue}Teacher notes}\par\smallskip}}
+\newtcolorbox{pubrealprog}{pubbase,colback=green!2,colframe=green!13,
+  borderline west={1pt}{0pt}{SeaGreen},
+  before upper={\textbf{\scriptsize\color{SeaGreen}Real program}\enspace}}
+\newtcolorbox{pubchallenge}{pubbase,colback=orange!5,colframe=orange!22,
+  before skip=4pt,after skip=4pt,left=5pt,right=5pt,top=2pt,bottom=2pt}
+\newtcolorbox{pubgoals}{pubbase,colback=green!3,colframe=green!22,
+  before upper={\textbf{\color{DarkGreen}You will learn}\par\smallskip}}
+\newtcolorbox{pubrecap}{pubbase,colback=blue!3,colframe=blue!20,
+  before upper={\textbf{\color{SteelBlue}Recap}\par\smallskip}}
+\clearpairofpagestyles
+\ihead{\headmark}
+\ohead{\pagemark}
+\automark[section]{chapter}
+\emergencystretch=3em
+\DeclareTOCStyleEntries[pagenumberwidth=4em,rightindent=5em]{tocline}{chapter,section}
+\sloppy
+\AtBeginDocument{\date{@EDITION@}}

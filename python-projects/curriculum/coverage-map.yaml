@@ -1,0 +1,181 @@
+map_version: 2
+entries:
+- id: unit-01-story-machine
+  kind: unit
+  title: "Mad-Libs Story Machine — your first programs"
+  lessons: 3
+  introduces: [run-program, print, comment, string-literal, variable, naming, input,
+               string-concat, f-string, error-messages]
+  requires: []
+  practices: []
+  auxiliary: []
+- id: unit-02-number-detective
+  kind: unit
+  title: "Number Detective — the guessing game"
+  lessons: 4
+  introduces: [int-type, arithmetic, type-conversion, boolean, comparison,
+               if-statement, elif-else, import-statement, random-module, while-loop,
+               sentinel-loop]
+  requires: [print, input, variable, f-string]
+  practices: [string-literal, naming, comment, run-program, error-messages, string-concat]
+  auxiliary: []
+- id: checkpoint-01-first-steps
+  kind: checkpoint
+  title: "Checkpoint 1 — First Steps"
+  lessons: 0.5
+  introduces: []
+  requires: [print, input, variable, if-statement, while-loop]
+  practices: [print, comment, string-literal, variable, naming, input, string-concat, f-string,
+              int-type, arithmetic, type-conversion, boolean, comparison, if-statement,
+              elif-else, while-loop, error-messages]
+  auxiliary: []
+- id: unit-03-turtle-art-studio
+  kind: unit
+  title: "Turtle Art Studio — drawing with loops"
+  lessons: 3
+  introduces: [turtle-basics, turtle-drawing, for-loop, range-function, loop-counter,
+               nested-loops, float-type]
+  requires: [import-statement, variable, arithmetic]
+  practices: [naming, comment, run-program, f-string, string-literal]
+  auxiliary: []
+- id: unit-04-quiz-show
+  kind: unit
+  title: "Quiz Show — keeping score"
+  lessons: 3
+  introduces: [accumulator, logical-ops, conditional-nesting, break-statement, running-total,
+               count-by-condition]
+  requires: [if-statement, elif-else, while-loop, comparison, input, f-string,
+             arithmetic, int-type, variable]
+  practices: [boolean, type-conversion, loop-counter, error-messages, string-literal]
+  auxiliary: []
+- id: unit-05-function-factory
+  kind: unit
+  title: "Function Factory — greeting cards and turtle stamps"
+  lessons: 3
+  introduces: [def-function, parameters, return-value, scope]
+  requires: [turtle-basics, turtle-drawing, for-loop, variable, f-string]
+  practices: [range-function, loop-counter, arithmetic, nested-loops, float-type,
+              accumulator, import-statement, string-literal, turtle-drawing, running-total,
+              if-statement, elif-else, comparison, while-loop, break-statement, input]
+  auxiliary: []
+- id: checkpoint-02-loops-and-functions
+  kind: checkpoint
+  title: "Checkpoint 2 — Loops and Functions"
+  lessons: 0.5
+  introduces: []
+  requires: [for-loop, while-loop, def-function]
+  practices: [for-loop, range-function, while-loop, accumulator, logical-ops,
+              conditional-nesting, def-function, parameters, return-value, scope,
+              turtle-basics, print, variable, comparison, arithmetic,
+              if-statement, elif-else, boolean, int-type, loop-counter, f-string,
+              string-literal]
+  auxiliary: []
+- id: project-01-arcade-night
+  kind: project
+  title: "Arcade Night — build your own mini-game"
+  lessons: 2
+  introduces: []
+  requires: [def-function, parameters, return-value, while-loop, if-statement, random-module]
+  practices: [print, input, f-string, accumulator, logical-ops, loop-counter,
+              elif-else, break-statement, comparison, scope, import-statement, random-module,
+              variable, arithmetic, int-type, string-literal, sentinel-loop]
+  auxiliary: []
+- id: unit-06-secret-codes
+  kind: unit
+  title: "Secret Codes — ciphers and string surgery"
+  lessons: 3
+  introduces: [string-index, string-slice, string-methods, in-operator, transform-each, linear-search]
+  requires: [for-loop, string-concat, def-function, parameters, return-value]
+  practices: [f-string, accumulator, if-statement, loop-counter, print, variable, comparison,
+              arithmetic, range-function, int-type, input, elif-else, error-messages, nested-loops,
+              boolean, string-literal, count-by-condition, break-statement]
+  auxiliary: []
+- id: unit-07-high-score-hall
+  kind: unit
+  title: "High-Score Hall of Fame — lists"
+  lessons: 3
+  introduces: [list-literal, list-index, list-append, list-loop, list-sort, builtin-functions,
+               find-extreme, filter-into-list]
+  requires: [for-loop, variable, def-function, comparison, parameters, return-value]
+  practices: [accumulator, f-string, while-loop, string-methods, print, arithmetic, int-type,
+              range-function, loop-counter, if-statement, elif-else, string-concat, float-type,
+              type-conversion, input, in-operator, error-messages, string-literal, boolean,
+              sentinel-loop, running-total, count-by-condition, transform-each, break-statement,
+              linear-search]
+  auxiliary: []
+- id: unit-08-word-wizard
+  kind: unit
+  title: "Word Wizard — dictionaries and translation games"
+  lessons: 3
+  introduces: [dict-literal, dict-access, dict-loop]
+  requires: [list-loop, string-methods, in-operator, def-function, for-loop, parameters, return-value]
+  practices: [list-literal, list-append, if-statement, f-string, print, variable, comparison,
+              string-concat, elif-else, arithmetic, int-type, error-messages, string-literal,
+              boolean, type-conversion, accumulator, count-by-condition, transform-each,
+              break-statement, linear-search, find-extreme, builtin-functions, filter-into-list,
+              input]
+  auxiliary: []
+- id: checkpoint-03-data-wrangler
+  kind: checkpoint
+  title: "Checkpoint 3 — Data Wrangler"
+  lessons: 0.5
+  introduces: []
+  requires: [list-literal, dict-literal, string-index, for-loop]
+  practices: [string-index, string-slice, string-methods, in-operator, list-literal,
+              list-index, list-append, list-loop, list-sort, builtin-functions,
+              dict-literal, dict-access, dict-loop, for-loop, print, variable, f-string,
+              string-literal, if-statement, boolean, accumulator, arithmetic, int-type,
+              elif-else, error-messages]
+  auxiliary: []
+- id: unit-09-save-point
+  kind: unit
+  title: "Save Point — files that remember"
+  lessons: 3
+  introduces: [file-read, file-write, with-statement]
+  requires: [list-append, string-methods, def-function, for-loop, parameters, return-value]
+  practices: [list-loop, dict-access, f-string, in-operator, builtin-functions, dict-literal,
+              if-statement, list-literal, print, variable, string-concat, string-literal,
+              type-conversion, int-type, error-messages, elif-else, accumulator, arithmetic,
+              running-total, transform-each, comparison, break-statement, linear-search,
+              find-extreme, filter-into-list, range-function, input]
+  auxiliary: []
+- id: unit-10-pet-simulator
+  kind: unit
+  title: "Pet Simulator — a gentle intro to objects"
+  lessons: 3
+  introduces: [class-def, init-method, attributes, methods]
+  requires: [def-function, parameters, return-value, dict-access, while-loop]
+  practices: [f-string, if-statement, accumulator, list-append, arithmetic, comparison,
+              dict-literal, elif-else, for-loop, list-loop, list-literal, list-index, print,
+              variable, string-literal, int-type, error-messages, input, sentinel-loop,
+              find-extreme, filter-into-list, break-statement]
+  auxiliary: []
+- id: checkpoint-04-year-one-finale
+  kind: checkpoint
+  title: "Checkpoint 4 — Year One Finale"
+  lessons: 0.5
+  introduces: []
+  requires: [file-read, class-def, for-loop]
+  practices: [file-read, file-write, with-statement, class-def, init-method,
+              attributes, methods, dict-loop, list-sort, return-value,
+              parameters, dict-literal, dict-access, list-literal, list-append, list-index,
+              for-loop, list-loop, if-statement, in-operator, arithmetic, int-type,
+              type-conversion, string-concat, string-literal, string-methods, f-string,
+              print, variable, boolean, error-messages, accumulator, elif-else]
+  auxiliary: []
+- id: project-02-grand-adventure
+  kind: project
+  title: "Grand Adventure — the Year 1 capstone"
+  lessons: 4
+  introduces: []
+  requires: [class-def, init-method, attributes, methods, file-read, file-write,
+             dict-literal, list-literal, def-function]
+  practices: [run-program, print, comment, input, string-literal, f-string,
+              string-concat, string-methods, in-operator, variable, naming, int-type,
+              arithmetic, type-conversion, boolean, comparison, if-statement, elif-else,
+              conditional-nesting, while-loop, break-statement, for-loop, loop-counter,
+              accumulator, import-statement, random-module, def-function, parameters,
+              return-value, scope, list-literal, list-index, list-append, list-loop,
+              builtin-functions, dict-literal, dict-access, file-read, file-write,
+              with-statement, class-def, init-method, attributes, methods]
+  auxiliary: []
